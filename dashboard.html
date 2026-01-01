@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>The Oracle | Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            padding-bottom: 5rem;
+        }
+
+        .dashboard-container {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid #333;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            color: var(--incinerator-red);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+        }
+
+        .chart-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .chart-label {
+            width: 200px;
+            text-align: right;
+            padding-right: 1rem;
+            color: #888;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.9rem;
+        }
+
+        .chart-bar-container {
+            flex-grow: 1;
+            background: #111;
+            height: 1.5rem;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .chart-bar {
+            height: 100%;
+            background: var(--incinerator-red);
+            width: 0%;
+            transition: width 1s ease-out;
+        }
+
+        .chart-value {
+            padding-left: 1rem;
+            width: 50px;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="/" class="nav-back" style="position:fixed; top:1rem; left:1rem; color:#666;">
+        < BACK</a>
+
+            <div class="dashboard-container">
+                <h1>THE ORACLE</h1>
+
+                <div class="stat-card">
+                    <div class="stat-number" id="total-burns">0</div>
+                    <div class="stat-label">Total Burdens Destroyed</div>
+                </div>
+
+                <div class="stat-card" style="text-align: left;">
+                    <h3 style="margin-bottom: 1.5rem; color: #fff;">CATEGORY BREAKDOWN</h3>
+                    <div id="chart-container">
+                        <!-- Bars go here -->
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                async function loadOracle() {
+                    try {
+                        const res = await fetch('http://localhost:3000/api/stats');
+                        const stats = await res.json();
+
+                        // 1. Total
+                        document.getElementById('total-burns').innerText = stats.total;
+
+                        // 2. Chart
+                        const container = document.getElementById('chart-container');
+                        const categories = Object.entries(stats.categories).sort((a, b) => b[1] - a[1]);
+
+                        // Find max for scaling
+                        const maxVal = Math.max(...categories.map(c => c[1]));
+
+                        categories.forEach(([cat, count]) => {
+                            const percent = (count / maxVal) * 100;
+
+                            const row = document.createElement('div');
+                            row.className = 'chart-row';
+                            row.innerHTML = `
+            <div class="chart-label">${cat}</div>
+            <div class="chart-bar-container">
+              <div class="chart-bar" style="width: ${percent}%"></div>
+            </div>
+            <div class="chart-value">${count}</div>
+          `;
+                            container.appendChild(row);
+                        });
+
+                    } catch (err) {
+                        console.error(err);
+                    }
+                }
+                loadOracle();
+            </script>
+</body>
+
+</html>

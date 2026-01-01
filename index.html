@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Incinerator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <div class="scanlines"></div>
+        <div class="noise"></div>
+
+        <!-- Audio Engine -->
+        <audio id="sfx-loop" src="/audio/loop.mp3" loop></audio>
+        <audio id="sfx-type" src="/audio/type.mp3"></audio>
+        <audio id="sfx-burn" src="/audio/burn.mp3"></audio>
+
+        <!-- Phase 1: The Setup -->
+        <section id="setup-phase" class="phase active">
+            <div class="terminal-text">
+                <p>Write the thing you hate the most right now.</p>
+                <p>A name, a memory, a text you didn't send.</p>
+                <p>I will burn it.</p>
+                <p class="subtitle">(Type it below. No one else will see this).</p>
+            </div>
+            <textarea id="heavy-text" placeholder="..." spellcheck="false"></textarea>
+            <button id="burn-btn">BURN IT</button>
+        </section>
+
+        <!-- Phase 2: The Destruction -->
+        <section id="destruction-phase" class="phase hidden">
+            <div id="visual-destruction-container">
+                <!-- Visual Asset (Fire/Shredder/Ocean) -->
+                <img id="visual-asset" class="hidden" src="" alt="Destruction">
+                <!-- Animation elements will be injected here -->
+                <div id="burning-text-display"></div>
+            </div>
+            <div id="incinerator-response" class="terminal-text"></div>
+        </section>
+
+        <!-- Phase 3: The Release -->
+        <!-- Phase 3: The Release -->
+        <section id="release-phase" class="phase hidden">
+
+            <!-- Step 1: Offer Receipt -->
+            <div id="ashes-dialogue" class="terminal-text center-screen">
+                <p>It is done. I have collected the ashes of your problem.</p>
+                <p>Do you want the Death Certificate for this thought? (Good for Stories).</p>
+                <button id="bury-btn" style="margin-top: 1rem;">Yes, bury it.</button>
+            </div>
+
+            <!-- Step 2: The Receipt (Hidden initially) -->
+            <div id="receipt-container" class="center-screen hidden">
+                <div id="visual-death-certificate" class="death-certificate">
+                    <h2>CERTIFICATE OF DESTRUCTION</h2>
+                    <div class="separator">--------------------------------</div>
+                    <p>ITEM: <span id="receipt-item">BURDEN</span></p>
+                    <p>METHOD: INCINERATION BY FIRE</p>
+                    <p>TIME OF DEATH: <span id="receipt-time"></span></p>
+                    <p>STATUS: GONE FOREVER.</p>
+                    <div class="separator">--------------------------------</div>
+                    <p class="signature">Signed, The Incinerator</p>
+                </div>
+
+                <button id="download-btn" class="action-btn" style="margin-top: 1rem;">[ DOWNLOAD EVIDENCE ]</button>
+
+                <div class="terminal-text" style="margin-top: 2rem; text-align: center;">
+                    <p>Drink water. Move on.</p>
+                    <button id="reset-btn" class="text-btn">[ Restart ]</button>
+                </div>
+            </div>
+
+        </section>
+    </div>
+    <script type="module" src="/main.js"></script>
+</body>
+
+</html>

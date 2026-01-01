@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>The Graveyard | The Incinerator</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            overflow-y: auto;
+            height: auto;
+            padding-bottom: 5rem;
+        }
+
+        .graveyard-container {
+            max-width: 600px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+
+        .tombstone {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            font-family: 'Courier Prime', monospace;
+            position: relative;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+        }
+
+        .tombstone h3 {
+            font-size: 0.8rem;
+            color: var(--incinerator-red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 50, 50, 0.2);
+            padding-bottom: 0.5rem;
+        }
+
+        .tombstone p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .tombstone .meta {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 1rem;
+            text-align: right;
+        }
+
+        .nav-back {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            color: #666;
+            text-decoration: none;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.8rem;
+        }
+
+        .nav-back:hover {
+            color: var(--incinerator-red);
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a href="/" class="nav-back">
+        < BACK TO INCINERATOR</a>
+
+            <div class="graveyard-container" id="feed">
+                <!-- Tombstones go here -->
+                <div style="text-align: center; color: #666;">Loading the ashes...</div>
+            </div>
+
+            <script>
+                async function loadGraveyard() {
+                    try {
+                        const res = await fetch('http://localhost:3000/api/secrets');
+                        const secrets = await res.json();
+
+                        const container = document.getElementById('feed');
+                        container.innerHTML = ''; // Clear loading text
+
+                        if (secrets.length === 0) {
+                            container.innerHTML = '<div style="text-align: center; color: #444;">No ashes found yet.</div>';
+                            return;
+                        }
+
+                        secrets.forEach((secret, index) => {
+                            const div = document.createElement('div');
+                            div.className = 'tombstone';
+                            div.style.animationDelay = `${index * 0.1}s`;
+
+                            const date = new Date(secret.timestamp).toLocaleDateString();
+                            const time = new Date(secret.timestamp).toLocaleTimeString();
+
+                            div.innerHTML = `
+            <h3>${secret.category}</h3>
+            <p>${secret.text}</p>
+            <div class="meta">BURNED: ${date} ${time}</div>
+          `;
+                            container.appendChild(div);
+                        });
+                    } catch (err) {
+                        console.error(err);
+                        document.getElementById('feed').innerHTML = '<div style="color:red">Connection lost to the Afterlife.</div>';
+                    }
+                }
+                loadGraveyard();
+            </script>
+</body>
+
+</html>
